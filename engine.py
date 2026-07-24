@@ -78,6 +78,31 @@ class Value:
 
     return out
 
+  def relu(self):
+    out = Value(max(0, self.data), (self, ), 'ReLU')
+
+    def _backward():
+      self.grad += (self.data > 0) * out.grad
+    out._backward = _backward
+
+    return out
+
+  def sigmoid(self):
+    # This split avoids overflowing exp for inputs with a large magnitude.
+    if self.data >= 0:
+      z = math.exp(-self.data)
+      s = 1 / (1 + z)
+    else:
+      z = math.exp(self.data)
+      s = z / (1 + z)
+    out = Value(s, (self, ), 'sigmoid')
+
+    def _backward():
+      self.grad += s * (1 - s) * out.grad
+    out._backward = _backward
+
+    return out
+
   def exp(self):
     x = self.data
     out = Value(math.exp(x), (self, ), 'exp')
