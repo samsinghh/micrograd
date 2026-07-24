@@ -1,6 +1,4 @@
 class SGD:
-  """Stochastic gradient descent with optional momentum."""
-
   def __init__(self, parameters, learning_rate=0.01, momentum=0.0):
     if learning_rate <= 0:
       raise ValueError('learning_rate must be positive')

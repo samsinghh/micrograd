@@ -88,7 +88,6 @@ class Value:
     return out
 
   def sigmoid(self):
-    # This split avoids overflowing exp for inputs with a large magnitude.
     if self.data >= 0:
       z = math.exp(-self.data)
       s = 1 / (1 + z)
