@@ -1,1 +1,1 @@
-my implementation of Karpathy's micrograd with some small personal additions. did this a couple years ago but never posted it on here :)
+my implementation of Karpathy's micrograd with some small personal additions (e.g. SGD vs naive gradient descent). did this a couple years ago but never posted it on here :)
